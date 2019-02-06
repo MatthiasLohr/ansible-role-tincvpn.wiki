@@ -1,5 +1,3 @@
-# Multiple Tinc VPN Networks
-
 It's possible to set up multiple tinc networks in parallel by using the role multiple times:
 ```yaml
 - hosts: all
