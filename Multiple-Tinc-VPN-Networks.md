@@ -1,17 +1,18 @@
 It's possible to set up multiple tinc networks in parallel by using the role multiple times:
 ```yaml
-- hosts: all
+- hosts: group1
   roles:
     - role: matthiaslohr.tincvpn
       vars:
         tincvpn_network: "net1"
         tincvpn_subnet: "192.168.255.0/24"
-        tincvpn_local_directory: "{{ inventory_dir }}/tincvpn-hosts/net1"
+
+- hosts: group2
+  roles:
     - role: matthiaslohr.tincvpn
       vars:
         tincvpn_network: "net2"
         tincvpn_subnet: "192.168.42.0/24"
-        tincvpn_local_directory: "{{ inventory_dir }}/tincvpn-hosts/net2"
 ```
 
 You can specify node's VPN ip addresses in the inventory for each network:
